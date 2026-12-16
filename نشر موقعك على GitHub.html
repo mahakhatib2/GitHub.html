@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشر موقعك على GitHub</title>
+<meta name="claude:search" content="دليل عربي خطوة بخطوة لرفع ملفات موقع إلى GitHub ونشره عبر GitHub Pages حتى الحصول على الرابط. يحتوي على ست خطوات مع قائمة تأكيد وشريط تقدم، وأداة تكوّن شكل الرابط المتوقع، وكود صفحة تجريبية للنسخ، وحلول للمشاكل الشائعة. تصميم هادئ بلون أخضر ويدعم الوضع الداكن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm column, a vertical timeline of six step cards, progress bar pinned on top. */
+:root{--ink:#16263a;--muted:#546577;--bg:#f2f6f4;--card:#ffffff;--line:#d6e2dc;--accent:#16795a;--on-accent:#ffffff;--accent-soft:#dcf1e7;--warn:#8f4f00;--warn-soft:#fdeed2;--code-bg:#13222e;--code-ink:#d8e8f0;--display:'Cairo','Tajawal',system-ui,sans-serif;--body:'Tajawal','Cairo',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e5eeee;--muted:#9bb0b3;--bg:#0d1819;--card:#142427;--line:#26403f;--accent:#4fd1a1;--on-accent:#06251b;--accent-soft:#17382f;--warn:#f0b35a;--warn-soft:#38290f;--code-bg:#0a1318;--code-ink:#d8e8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e5eeee;--muted:#9bb0b3;--bg:#0d1819;--card:#142427;--line:#26403f;--accent:#4fd1a1;--on-accent:#06251b;--accent-soft:#17382f;--warn:#f0b35a;--warn-soft:#38290f;--code-bg:#0a1318;--code-ink:#d8e8f0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.35;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:780px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.top-label{font-family:var(--display);font-weight:600;font-size:15px;white-space:nowrap}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.top-count{font-size:15px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.hero{padding:40px 0 28px}
+.hero .kicker{display:inline-block;font-family:var(--display);font-weight:600;font-size:14px;color:var(--accent);background:var(--accent-soft);padding:2px 12px;border-radius:99px;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,6vw,42px);font-weight:800}
+.hero p{margin:12px 0 0;color:var(--muted);max-width:60ch}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.glance a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.4}
+.glance a:hover{border-color:var(--accent)}
+.glance b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--display);font-size:14px}
+@media (max-width:560px){.glance{grid-template-columns:1fr 1fr}}
+.need{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:16px}
+.need strong{font-family:var(--display)}
+.need ul{margin:6px 0 0;padding-inline-start:20px}
+</style>
+
+<div class="top" role="region" aria-label="تقدمك">
+  <div class="top-in">
+    <span class="top-label">تقدمك</span>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
+    <span class="top-count" id="count">0 / 6</span>
+  </div>
+</div>
+
+<header class="wrap hero">
+  <span class="kicker">دليل عملي</span>
+  <h1>انشري موقعك على GitHub بست خطوات</h1>
+  <p>اتبعي الخطوات بالترتيب. كل ما تخلّصي خطوة علّمي عليها، وبالنهاية بيصير عندك رابط شغّال لموقعك تبعثيه لمعلمتك.</p>
+  <nav class="glance" aria-label="الخطوات">
+    <a href="#s1"><b>1</b>حساب GitHub</a>
+    <a href="#s2"><b>2</b>مستودع جديد</a>
+    <a href="#s3"><b>3</b>رفع الملفات</a>
+    <a href="#s4"><b>4</b>تفعيل Pages</a>
+    <a href="#s5"><b>5</b>انتظار الرابط</a>
+    <a href="#s6"><b>6</b>اختبار وإرسال</a>
+  </nav>
+  <div class="need">
+    <strong>قبل ما تبدئي جهّزي:</strong>
+    <ul>
+      <li>ملفات موقعك، والصفحة الرئيسية اسمها <bdi dir="ltr"><code>index.html</code></bdi></li>
+      <li>إيميل شغّال بتقدري تفتحيه الآن</li>
+      <li>الأفضل تشتغلي من لابتوب أو كمبيوتر</li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:48px 1fr;gap:16px;scroll-margin-top:70px}
+.rail{display:flex;flex-direction:column;align-items:center}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;background:var(--card);color:var(--accent);border:2px solid var(--accent);transition:background .25s,color .25s}
+.rail::after{content:"";flex:1;width:2px;background:var(--line);margin:6px 0}
+.step:last-child .rail::after{display:none}
+.step.done .num{background:var(--accent);color:var(--on-accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.card h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:none;font-family:var(--body);font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);padding:0 10px;border-radius:99px;line-height:24px}
+.step.done .pill{display:inline-block}
+.card ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:8px}
+.card li{counter-increment:s;position:relative;padding-inline-start:34px}
+.card li::before{content:counter(s);position:absolute;inset-inline-start:0;top:6px;width:24px;height:24px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-weight:600;font-size:14px;display:grid;place-items:center;line-height:1}
+.ui{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;line-height:1.5;background:var(--accent-soft);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:0 8px;margin-inline:2px;white-space:nowrap}
+.note{margin-top:14px;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.7;background:var(--accent-soft)}
+.note strong{font-family:var(--display)}
+.note.warn{background:var(--warn-soft);color:var(--ink)}
+.note.warn strong{color:var(--warn)}
+.check{margin-top:14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:16px;padding:6px 14px 6px 12px;border:1px dashed var(--line);border-radius:99px}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.step.done .check{border-style:solid;border-color:var(--accent)}
+@media (max-width:480px){.step{grid-template-columns:36px 1fr;gap:10px}.num{width:34px;height:34px;font-size:16px}.card{padding:16px}}
+</style>
+
+<main class="wrap">
+<div class="steps">
+
+  <section class="step" id="s1">
+    <div class="rail"><div class="num">1</div></div>
+    <div class="card">
+      <h2>افتحي حساب على GitHub <span class="pill">تمت</span></h2>
+      <ol>
+        <li>ادخلي على <a href="https://github.com" target="_blank" rel="noopener"><bdi dir="ltr">github.com</bdi></a> واضغطي <span class="ui">Sign up</span></li>
+        <li>اكتبي الإيميل وكلمة سر قوية، واختاري اسم مستخدم <bdi dir="ltr">(Username)</bdi></li>
+        <li>افتحي إيميلك وفعّلي الحساب من الرسالة اللي توصلك من GitHub</li>
+      </ol>
+      <div class="note"><strong>انتبهي:</strong> اسم المستخدم رح يظهر داخل رابط موقعك. اختاري اسم بسيط بالإنجليزي، بدون مسافات، ومناسب للمدرسة، مثل <span class="ui">sara-it2026</span></div>
+      <div class="note"><strong>عندك حساب قبل؟</strong> سجّلي دخول بـ <span class="ui">Sign in</span> وكملي على الخطوة 2.</div>
+      <label class="check"><input type="checkbox" data-step="1"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="rail"><div class="num">2</div></div>
+    <div class="card">
+      <h2>أنشئي مستودع جديد <span class="pill">تمت</span></h2>
+      <p style="margin:8px 0 0;color:var(--muted);font-size:16px">المستودع <bdi dir="ltr">(Repository)</bdi> هو مجلد على GitHub بنحط فيه ملفات موقعك.</p>
+      <ol>
+        <li>بعد تسجيل الدخول اضغطي علامة <span class="ui">+</span> أعلى الصفحة، ثم <span class="ui">New repository</span></li>
+        <li>في خانة <span class="ui">Repository name</span> اكتبي اسم بالإنجليزي بدون مسافات، مثل <span class="ui">my-website</span></li>
+        <li>اختاري <span class="ui">Public</span>. لازم يكون عام عشان الموقع يشتغل بالنسخة المجانية</li>
+        <li>علّمي على <span class="ui">Add a README file</span> عشان ما يكون المستودع فاضي</li>
+        <li>اضغطي الزر الأخضر <span class="ui">Create repository</span></li>
+      </ol>
+      <div class="note warn"><strong>خصوصيتك:</strong> أي شي بالمستودع العام يقدر أي شخص يشوفه. لا ترفعي صور شخصية، ولا أرقام هواتف، ولا معلومات خاصة فيكِ أو بعائلتك.</div>
+      <label class="check"><input type="checkbox" data-step="2"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="rail"><div class="num">3</div></div>
+    <div class="card">
+      <h2>ارفعي ملفات موقعك <span class="pill">تمت</span></h2>
+      <ol>
+        <li>داخل المستودع اضغطي <span class="ui">Add file</span> ثم <span class="ui">Upload files</span></li>
+        <li>اسحبي ملفاتك وأفلتيها بالصفحة، أو اضغطي <span class="ui">choose your files</span>. لو عندك مجلد للصور أو CSS اسحبي المجلد كامل</li>
+        <li>تأكدي إن الصفحة الرئيسية اسمها <span class="ui">index.html</span> بأحرف صغيرة بالضبط</li>
+        <li>انزلي لتحت واضغطي الزر الأخضر <span class="ui">Commit changes</span></li>
+      </ol>
+      <div class="note"><strong>تلميح:</strong> أسماء الملفات تفرّق بين الأحرف الكبيرة والصغيرة. <span class="ui">Logo.png</span> غير <span class="ui">logo.png</span>. وبلاش مسافات بأسماء الملفات.</div>
+      <div class="note"><strong>ما عندك ملف جاهز للتجربة؟</strong> انسخي الكود التجريبي من <a href="#starter">آخر الصفحة</a> وارفعيه باسم <span class="ui">index.html</span>.</div>
+      <label class="check"><input type="checkbox" data-step="3"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="rail"><div class="num">4</div></div>
+    <div class="card">
+      <h2>فعّلي GitHub Pages <span class="pill">تمت</span></h2>
+      <ol>
+        <li>من أعلى المستودع اضغطي تبويب <span class="ui">Settings</span></li>
+        <li>من القائمة الجانبية اختاري <span class="ui">Pages</span></li>
+        <li>تحت <span class="ui">Build and deployment</span> وفي خانة <span class="ui">Source</span> اختاري <span class="ui">Deploy from a branch</span></li>
+        <li>تحت <span class="ui">Branch</span> اختاري <span class="ui">main</span> والمجلد <span class="ui">/ (root)</span> ثم اضغطي <span class="ui">Save</span></li>
+      </ol>
+      <div class="note"><strong>ملاحظة:</strong> شكل القوائم ممكن يختلف شوي لما GitHub يحدّث موقعه، لكن الأسماء بتضل نفسها.</div>
+      <label class="check"><input type="checkbox" data-step="4"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="rail"><div class="num">5</div></div>
+    <div class="card">
+      <h2>انتظري ظهور الرابط <span class="pill">تمت</span></h2>
+      <ol>
+        <li>انتظري من دقيقة إلى 3 دقايق، وبعدها حدّثي صفحة <span class="ui">Pages</span></li>
+        <li>رح يظهر مربع بأعلى الصفحة مكتوب فيه <span class="ui">Your site is live at</span> وبعدها الرابط</li>
+        <li>اضغطي <span class="ui">Visit site</span> لفتح موقعك</li>
+      </ol>
+      <div class="note"><strong>شكل الرابط:</strong> اكتبي اسم المستخدم واسم المستودع هون وشوفي كيف رح يطلع رابطك.</div>
+      <style>
+        .builder{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .builder label{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:700}
+        .builder input{direction:ltr;text-align:left;font:inherit;font-weight:400;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+        .out{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:12px 14px}
+        .out bdi{direction:ltr;flex:1;min-width:0;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+        .btn{font-family:var(--display);font-weight:600;font-size:15px;border:0;border-radius:10px;padding:6px 16px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+        .btn:hover{filter:brightness(1.08)}
+        @media (max-width:480px){.builder{grid-template-columns:1fr}}
+      </style>
+      <div class="builder">
+        <label for="gh-user">اسم المستخدم <input id="gh-user" type="text" value="sara-it2026" autocomplete="off" spellcheck="false"></label>
+        <label for="gh-repo">اسم المستودع <input id="gh-repo" type="text" value="my-website" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="out"><bdi id="gh-out">https://sara-it2026.github.io/my-website/</bdi><button class="btn" type="button" id="gh-copy">نسخ</button></div>
+      <p id="gh-msg" style="margin:6px 0 0;font-size:14px;color:var(--muted);min-height:1.6em" aria-live="polite"></p>
+      <label class="check"><input type="checkbox" data-step="5"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+  <section class="step" id="s6">
+    <div class="rail"><div class="num">6</div></div>
+    <div class="card">
+      <h2>اختبري الرابط وابعثيه <span class="pill">تمت</span></h2>
+      <ol>
+        <li>افتحي الرابط في تبويب جديد وتأكدي إن الموقع يظهر كامل: النصوص، الصور، الألوان، والروابط الداخلية</li>
+        <li>جرّبي تفتحيه من موبايلك كمان</li>
+        <li>انسخي الرابط من شريط العنوان وابعثيه لمعلمتك بالطريقة اللي اتفقنا عليها</li>
+      </ol>
+      <div class="note warn"><strong>رابط صحيح أو لا؟</strong> رابط الموقع بيكون <span class="ui">username.github.io/repo</span>. أما الرابط اللي بيبدأ بـ <span class="ui">github.com</span> فهو رابط الملفات، مش الموقع. لا تبعثيه.</div>
+      <div class="note"><strong>بدك تعدّلي لاحقًا؟</strong> افتحي الملف داخل المستودع، اضغطي أيقونة القلم <span class="ui">Edit</span>، عدّلي، ثم <span class="ui">Commit changes</span>. بعد دقيقة رح يتحدث الموقع.</div>
+      <label class="check"><input type="checkbox" data-step="6"> خلّصت هالخطوة</label>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<style>
+.help{margin:12px auto 0}
+.help h2{font-size:24px;font-weight:800;margin-bottom:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:17px;padding:12px 0;list-style-position:inside}
+details[open] summary{color:var(--accent)}
+details p,details ul{margin:0 0 14px;font-size:16px}
+details ul{padding-inline-start:20px}
+</style>
+<section class="wrap help" id="help">
+  <h2>إذا ما زبطت معك</h2>
+  <details>
+    <summary>بيطلع لي خطأ 404 لما أفتح الرابط</summary>
+    <ul>
+      <li>تأكدي إن اسم الملف الرئيسي <span class="ui">index.html</span> بالضبط</li>
+      <li>تأكدي إن المستودع <span class="ui">Public</span></li>
+      <li>تأكدي إن Branch المختار هو <span class="ui">main</span> وإنك ضغطتي <span class="ui">Save</span></li>
+      <li>انتظري 3 دقايق وجرّبي مرة ثانية</li>
+    </ul>
+  </details>
+  <details>
+    <summary>الصور ما بتظهر بالموقع</summary>
+    <p>اسم الصورة داخل الكود لازم يطابق اسم الملف حرفيًا، بنفس الأحرف الكبيرة والصغيرة. واكتبي مسار نسبي مثل <span class="ui">images/logo.png</span>، مش مسار من جهازك مثل <span class="ui">C:\Users\...</span></p>
+  </details>
+  <details>
+    <summary>عدّلت الملف وما تغيّر شي</summary>
+    <p>انتظري دقيقة، وبعدها حدّثي الصفحة بقوة بالضغط على <span class="ui">Ctrl + F5</span> (أو <span class="ui">Cmd + Shift + R</span> على ماك).</p>
+  </details>
+  <details>
+    <summary>ما لقيت خيار Pages بالإعدادات</summary>
+    <p>تأكدي إنك داخل المستودع نفسه وليس صفحة حسابك، وإن المستودع <span class="ui">Public</span>. بعدها افتحي <span class="ui">Settings</span> من أعلى المستودع.</p>
+  </details>
+  <details>
+    <summary>ملف ما انرفع</summary>
+    <p>الرفع من المتصفح بيقبل ملفات لحد 25 ميغا للملف الواحد. لو عندك صور أو فيديو كبير، صغّري حجمه أول.</p>
+  </details>
+</section>
+
+<style>
+.starter{margin:24px auto 0;padding-bottom:12px}
+.starter h2{font-size:24px;font-weight:800}
+.starter p{color:var(--muted);font-size:16px;margin:6px 0 12px}
+.code{position:relative;background:var(--code-bg);border-radius:14px;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #ffffff22;color:var(--code-ink);font-size:14px}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;color:var(--code-ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7}
+</style>
+<section class="wrap starter" id="starter">
+  <h2>كود صفحة تجريبية</h2>
+  <p>انسخي الكود، وبالمستودع اضغطي <span class="ui">Add file</span> ثم <span class="ui">Create new file</span>، سمّي الملف <span class="ui">index.html</span>، الصقي الكود، ثم <span class="ui">Commit changes</span>. غيّري الاسم قبل النشر.</p>
+  <div class="code">
+    <div class="code-head"><span dir="ltr">index.html</span><button class="btn" type="button" id="code-copy">نسخ الكود</button></div>
+<pre id="code-src">&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;موقعي الأول&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Tahoma, sans-serif; text-align: center;
+           padding: 40px; background: #eef7f2; color: #16263a; }
+    h1 { color: #16795a; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلاً! هذا موقعي الأول&lt;/h1&gt;
+  &lt;p&gt;اسمي: اكتبي اسمك هنا&lt;/p&gt;
+  &lt;p&gt;نشرته على GitHub Pages&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+  <p id="code-msg" style="min-height:1.6em;font-size:14px" aria-live="polite"></p>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:20px;padding:22px 18px 34px;text-align:center;color:var(--muted);font-size:14px;direction:ltr}
+</style>
+<footer>All rights reserved, سناء البنا (Sana Al-Banna)</footer>
+
+<script>
+(function(){
+  var KEY='gh-guide-steps-v1';
+  var boxes=[].slice.call(document.querySelectorAll('.check input'));
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){
+      var step=b.closest('.step');
+      step.classList.toggle('done',b.checked);
+      if(b.checked)n++;
+    });
+    document.getElementById('barfill').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('count').textContent=n+' / '+boxes.length;
+    document.getElementById('bar').setAttribute('aria-valuenow',n);
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.step];
+    b.addEventListener('change',function(){
+      saved[b.dataset.step]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      render();
+    });
+  });
+  render();
+
+  var u=document.getElementById('gh-user'),r=document.getElementById('gh-repo'),o=document.getElementById('gh-out'),m=document.getElementById('gh-msg');
+  function clean(v){return v.trim().replace(/\s+/g,'-').replace(/[^A-Za-z0-9._-]/g,'');}
+  function link(){
+    var us=clean(u.value).toLowerCase()||'username',rp=clean(r.value)||'repo-name';
+    o.textContent='https://'+us+'.github.io/'+rp+'/';
+  }
+  u.addEventListener('input',link);r.addEventListener('input',link);link();
+
+  function copy(text,msgEl,ok){
+    function fail(){msgEl.textContent='ما زبط النسخ تلقائيًا. حدّدي النص وانسخيه يدويًا.';}
+    try{
+      navigator.clipboard.writeText(text).then(function(){msgEl.textContent=ok;},fail);
+    }catch(e){fail();}
+  }
+  document.getElementById('gh-copy').addEventListener('click',function(){copy(o.textContent,m,'تم نسخ الرابط.');});
+  document.getElementById('code-copy').addEventListener('click',function(){
+    copy(document.getElementById('code-src').textContent,document.getElementById('code-msg'),'تم نسخ الكود. الصقيه بملف index.html.');
+  });
+})();
+</script>
+</body>
+</html>
